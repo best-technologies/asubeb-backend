@@ -17,7 +17,7 @@ import { sendSubebOfficerWelcomeEmail } from '../../../common/mailer/send-mail';
 export class SubebOfficersService {
   private readonly logger = new Logger(SubebOfficersService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   /**
    * Generate unique officer ID
@@ -59,8 +59,12 @@ export class SubebOfficersService {
 
     const skip = (page - 1) * limit;
 
-    // Build where clause - filter by state if provided
-    const whereClause: any = {};
+    // Build where clause - filter by state if provided and exclude upgraded officers
+    const whereClause: any = {
+      user: {
+        role: UserRole.SUBEB_OFFICER,
+      },
+    };
     if (stateId) {
       whereClause.stateId = stateId;
     }

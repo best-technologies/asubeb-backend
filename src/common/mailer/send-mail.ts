@@ -6,6 +6,8 @@ import { studentResultEmailTemplate, StudentResultEmailPayload } from '../helper
 import { subebOfficerWelcomeEmailTemplate, SubebOfficerWelcomeEmailPayload } from '../helpers/email-templates/subeb-officer-welcome.template';
 import { schoolItWelcomeEmailTemplate, SchoolItWelcomeEmailPayload } from '../helpers/email-templates/school-it-welcome.template';
 import { passwordResetOtpEmailTemplate, PasswordResetOtpEmailPayload } from '../helpers/email-templates/password-reset-otp.template';
+import { adminWelcomeEmailTemplate, AdminWelcomeEmailPayload } from '../helpers/email-templates/admin-welcome.template';
+import { adminUpgradeEmailTemplate, AdminUpgradeEmailPayload } from '../helpers/email-templates/admin-upgrade.template';
 
 // Facade that chooses the right provider implementation based on EMAIL_PROVIDER
 export async function sendMail({ to, subject, html }: SendMailProps): Promise<void> {
@@ -67,4 +69,20 @@ export async function sendPasswordResetOtpEmail(
 ): Promise<void> {
   const html = passwordResetOtpEmailTemplate(payload);
   await sendMail({ to, subject: 'Your ASUBEB Password Recovery Code', html });
+}
+
+export async function sendAdminWelcomeEmail(
+  to: string,
+  payload: AdminWelcomeEmailPayload,
+): Promise<void> {
+  const html = adminWelcomeEmailTemplate(payload);
+  await sendMail({ to, subject: `Welcome to ASUBEB Platform (${payload.roleLabel})`, html });
+}
+
+export async function sendAdminUpgradeEmail(
+  to: string,
+  payload: AdminUpgradeEmailPayload,
+): Promise<void> {
+  const html = adminUpgradeEmailTemplate(payload);
+  await sendMail({ to, subject: `Your ASUBEB Account Has Been Upgraded to ${payload.newRoleLabel}`, html });
 }

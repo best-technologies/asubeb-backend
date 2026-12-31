@@ -133,6 +133,7 @@ export class AuditLogService implements OnModuleInit {
     whereClause.NOT = [
       { action: { contains: 'exam-officer/' } },
       { action: { contains: 'school-it/' } },
+      { action: { contains: 'admin/admins' } },
     ];
     
     const [logs, total] = await Promise.all([

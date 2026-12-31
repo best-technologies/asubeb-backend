@@ -9,6 +9,7 @@ import { BigQueryImportModule } from './bigquery-import/bigquery-import.module';
 import { SubebOfficersModule } from './subeb-officers/subeb-officers.module';
 import { EnrollmentModule } from './enrollment/enrollment.module';
 import { AuditLogModule } from './audit-log/audit-log.module';
+import { AdminUsersModule } from './admin-users/admin-users.module';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { AuditLogModule } from './audit-log/audit-log.module';
     SubebOfficersModule,
     EnrollmentModule,
     AuditLogModule,
+    AdminUsersModule,
   ],
   exports: [
     DashboardModule,
@@ -33,6 +35,7 @@ import { AuditLogModule } from './audit-log/audit-log.module';
     BigQueryImportModule,
     SubebOfficersModule,
     EnrollmentModule,
+    AdminUsersModule,
   ],
 })
 export class AdminModule {} 

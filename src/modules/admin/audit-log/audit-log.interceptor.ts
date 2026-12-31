@@ -48,7 +48,8 @@ export class AuditLogInterceptor implements NestInterceptor {
     // Skip endpoints that already implement rich domain-specific audit logging to prevent duplicate entries
     if (
       originalUrl?.includes('/exam-officer') ||
-      originalUrl?.includes('/school-it')
+      originalUrl?.includes('/school-it') ||
+      originalUrl?.includes('/admin/admins')
     ) {
       return next.handle();
     }
